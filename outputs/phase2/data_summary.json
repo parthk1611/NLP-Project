@@ -1,0 +1,166 @@
+{
+  "raw": {
+    "rows": 371345,
+    "users": 324038,
+    "products": 32586,
+    "rating_counts": {
+      "1": 39261,
+      "2": 20293,
+      "3": 29555,
+      "4": 52687,
+      "5": 229549
+    },
+    "label_counts": {
+      "Negative": 59554,
+      "Neutral": 29555,
+      "Positive": 282236
+    },
+    "word_length": {
+      "count": 371345.0,
+      "mean": 39.31317238686397,
+      "std": 58.920954429226065,
+      "min": 0.0,
+      "25%": 8.0,
+      "50%": 22.0,
+      "75%": 46.0,
+      "max": 2443.0
+    },
+    "mean_rating": 4.112092528511223
+  },
+  "eligible": {
+    "rows": 362313,
+    "users": 323684,
+    "products": 32571,
+    "rating_counts": {
+      "1": 38561,
+      "2": 19902,
+      "3": 28924,
+      "4": 51502,
+      "5": 223424
+    },
+    "label_counts": {
+      "Negative": 58463,
+      "Neutral": 28924,
+      "Positive": 274926
+    },
+    "word_length": {
+      "count": 362313.0,
+      "mean": 39.35192775307538,
+      "std": 59.10303998789054,
+      "min": 1.0,
+      "25%": 8.0,
+      "50%": 22.0,
+      "75%": 46.0,
+      "max": 2443.0
+    },
+    "mean_rating": 4.1076776157631665
+  },
+  "selected": {
+    "rows": 10000,
+    "users": 9627,
+    "products": 4107,
+    "rating_counts": {
+      "1": 1064,
+      "2": 549,
+      "3": 798,
+      "4": 1422,
+      "5": 6167
+    },
+    "label_counts": {
+      "Negative": 1613,
+      "Neutral": 798,
+      "Positive": 7589
+    },
+    "word_length": {
+      "count": 10000.0,
+      "mean": 42.4023,
+      "std": 59.32310998125255,
+      "min": 1.0,
+      "25%": 10.0,
+      "50%": 24.0,
+      "75%": 49.0,
+      "max": 1020.0
+    },
+    "mean_rating": 4.1079
+  },
+  "selected_reviews_per_product": {
+    "count": 4107.0,
+    "mean": 2.4348672997321645,
+    "std": 8.278890094037783,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 2.0,
+    "max": 236.0
+  },
+  "selected_reviews_per_user": {
+    "count": 9627.0,
+    "mean": 1.0387451958034695,
+    "std": 0.2378456274256221,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 1.0,
+    "max": 4.0
+  },
+  "exact_duplicate_extras": 8632,
+  "empty_text_raw": 403,
+  "empty_text_after_dedup": 400,
+  "invalid_ratings": 0,
+  "eligible_normalized_text_duplicate_extras": 45319,
+  "length_fences": {
+    "q1": 8.0,
+    "q3": 46.0,
+    "upper_fence": 103.0
+  },
+  "eligible_length_outliers_retained": 29562,
+  "selected_length_outliers_retained": 884,
+  "source_url": "http://jmcauley.ucsd.edu/data/amazon_v2/categoryFiles/All_Beauty.json.gz",
+  "source_page": "https://nijianmo.github.io/amazon/index.html",
+  "input_sha256": "66d097329410e84acdd58786dcfddba6cefa730e813613cc1128bf023d0bf80c",
+  "seed": 262,
+  "split": {
+    "sample_rows": 10000,
+    "train_rows": 7000,
+    "test_rows": 3000,
+    "original_lexicon_reviews_preserved": 1000,
+    "original_lexicon_distinct_texts": 694,
+    "train_test_text_overlap": 0,
+    "train_test_source_overlap": 0,
+    "train_repeated_text_extras": 0,
+    "test_repeated_text_extras": 306,
+    "train_rating_counts": {
+      "1": 745,
+      "2": 384,
+      "3": 559,
+      "4": 995,
+      "5": 4317
+    },
+    "test_rating_counts": {
+      "1": 319,
+      "2": 165,
+      "3": 239,
+      "4": 427,
+      "5": 1850
+    },
+    "sample_rating_counts": {
+      "1": 1064,
+      "2": 549,
+      "3": 798,
+      "4": 1422,
+      "5": 6167
+    },
+    "train_label_counts": {
+      "Negative": 1129,
+      "Neutral": 559,
+      "Positive": 5312
+    },
+    "test_label_counts": {
+      "Negative": 484,
+      "Neutral": 239,
+      "Positive": 2277
+    },
+    "test_evaluated": false
+  },
+  "selection_method": "Rating-proportional 10,000-review sample; preserve original 1,000 lexicon reviews in the 30% test set; sample remaining rows within ratings. New rows use one representative per case-folded cleaned body; all legacy body matches are excluded from training."
+}

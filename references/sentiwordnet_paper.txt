@@ -1,0 +1,535 @@
+SENTI WORD NET 3.0: An Enhanced Lexical Resource
+for Sentiment Analysis and Opinion Mining
+Stefano Baccianella, Andrea Esuli, and Fabrizio Sebastiani
+Istituto di Scienza e Tecnologie dell’Informazione
+Consiglio Nazionale delle Ricerche
+Via Giuseppe Moruzzi 1, 56124 Pisa, Italy
+E-mail:⟨firstname.lastname⟩@isti.cnr.it
+Abstract
+In this work we present S ENTI WORD NET 3.0, a lexical resource explicitly devised for supporting sentiment classiﬁcation and opinion
+mining applications. S ENTI WORD NET 3.0 is an improved version of S ENTI WORD NET 1.0, a lexical resource publicly available for
+research purposes, now currently licensed to more than 300 research groups and used in a variety of research projects worldwide. Both
+SENTI WORD NET 1.0 and 3.0 are the result of automatically annotating all W ORD NET synsets according to their degrees of positivity,
+negativity, and neutrality. S ENTI WORD NET 1.0 and 3.0 differ (a) in the versions of W ORD NET which they annotate (W ORD NET
+2.0 and 3.0, respectively), (b) in the algorithm used for automatically annotating W ORD NET, which now includes (additionally to the
+previous semi-supervised learning step) a random-walk step for reﬁning the scores. We here discuss S ENTI WORD NET 3.0, especially
+focussing on the improvements concerning aspect (b) that it embodies with respect to version 1.0. We also report the results of evaluating
+SENTI WORD NET 3.0 against a fragment of W ORD NET 3.0 manually annotated for positivity, negativity, and neutrality; these results
+indicate accuracy improvements of about 20% with respect to SENTI WORD NET 1.0.
+1. Introduction
+In this work we present SENTI WORD NET 3.0, an enhanced
+lexical resource explicitly devised for supporting sentiment
+classiﬁcation and opinion mining applications (Pang and
+Lee, 2008). S ENTI WORD NET 3.0 is an improved version
+of S ENTI WORD NET 1.0 (Esuli and Sebastiani, 2006), a
+lexical resource publicly available for research purposes,
+now currently licensed to more than 300 research groups
+and used in a variety of research projects worldwide.
+SENTI WORD NET is the result of the automatic annota-
+tion of all the synsets of W ORD NET according to the no-
+tions of “positivity”, “negativity”, and “neutrality”. Each
+synset s is associated to three numerical scores Pos (s),
+Neg (s), and Obj(s) which indicate how positive, nega-
+tive, and “objective” (i.e., neutral) the terms contained in
+the synset are. Different senses of the same term may thus
+have different opinion-related properties. For example, in
+SENTI WORD NET 1.0 the synset [estimable(J,3)]1,
+corresponding to the sense “ may be computed or esti-
+mated” of the adjective estimable, has an Obj score
+of 1.0 (andPos andNeg scores of 0.0), while the synset
+[estimable(J,1)] corresponding to the sense “ de-
+serving of respect or high regard” has aPos score of 0.75,
+aNeg score of 0.0, and anObj score of 0.25.
+Each of the three scores ranges in the interval [0.0, 1.0],
+and their sum is 1.0 for each synset. This means that a
+synset may have nonzero scores for all the three categories,
+which would indicate that the corresponding terms have, in
+the sense indicated by the synset, each of the three opinion-
+related properties to a certain degree.
+This paper is organized as follows. Section 2. brieﬂy
+1We here adopt the standard convention according to which
+a term enclosed in square brackets denotes a synset; thus
+[poor(J,7)] refers not just to the term poor but to the synset
+consisting of adjectives {inadequate(J,2), poor(J,7),
+short(J,4)}.
+charts the history of S ENTI WORD NET, from its very ear-
+liest release to the current version, thus providing context
+for the following sections. Section 3. examines in detail the
+algorithm that we have used for generating S ENTI WORD -
+NET 3.0, while Section 4. discusses accuracy issues.
+SENTI WORD NET 3.0 is freely available for non-proﬁt
+research purposes from http://sentiwordnet.
+isti.cnr.it/
+2. A brief history of S ENTI WORD NET
+Four different versions of SENTI WORD NET have been dis-
+cussed in publications:
+1. S ENTI WORD NET 1.0, presented in (Esuli and Sebas-
+tiani, 2006) and publicly made available for research
+purposes;
+2. S ENTI WORD NET 1.1, only discussed in a technical
+report (Esuli and Sebastiani, 2007b) that never reached
+the publication stage;
+3. S ENTI WORD NET 2.0, only discussed in the second
+author’s PhD thesis (Esuli, 2008);
+4. S ENTI WORD NET 3.0, which is being presented here
+for the ﬁrst time.
+Since versions 1.1 and 2.0 have not been discussed in
+widely known formal publications, we here focus on dis-
+cussing the differences between versions 1.0 and 3.0. The
+main differences are the following:
+1. Version 1.0 (similarly to 1.1 and 2.0) consists of an
+annotation of the older W ORD NET 2.0, while version
+3.0 is an annotation of the newer WORD NET 3.0.
+2. For S ENTI WORD NET 1.0 (and 1.1), automatic anno-
+tation was carried out via a weak-supervision, semi-
+supervised learning algorithm. Conversely, for S EN-
+2200
+TIWORD NET (2.0 and) 3.0 the results of this semi-
+supervised learning algorithm are only an intermedi-
+ate step of the annotation process, since they are fed to
+an iterative random-walk process that is run to conver-
+gence. S ENTI WORD NET (2.0 and) 3.0 is the output of
+the random-walk process after convergence has been
+reached.
+3. Version 1.0 (and 1.1) uses the glosses of W ORD -
+NET synsets as semantic representations of the synsets
+themselves when a semi-supervised text classiﬁcation
+process is invoked that classiﬁes the (glosses of the)
+synsets into categories Pos , Neg and Obj. In ver-
+sion 2.0 this is the ﬁrst step of the process; in the sec-
+ond step the random-walk process mentioned above
+uses not the raw glosses, but their automatically sense-
+disambiguated versions from EXTENDED WORD NET
+(Harabagiu et al., 1999). In S ENTI WORD NET 3.0
+both the semi-supervised learning process (ﬁrst step)
+and the random-walk process (second step) use instead
+the manually disambiguated glosses from the Prince-
+ton WordNet Gloss Corpus 2, which we assume to be
+more accurate than the ones from EXTENDED WORD -
+NET.
+3. Generating S ENTI WORD NET 3.0
+We here summarize in more detail the automatic anno-
+tation process according to which S ENTI WORD NET 3.0
+is generated. This process consists of two steps, (1) a
+weak-supervision, semi-supervised learning step, and (2)
+a random-walk step.
+3.1. The semi-supervised learning step
+The semi-supervised learning step is identical to the pro-
+cess used for generating S ENTI WORD NET 1.0; (Esuli and
+Sebastiani, 2006) can then be consulted for more details on
+this process. The step consists in turn of four substeps: (1)
+seed set expansion, (2) classiﬁer training, (3) synset classi-
+ﬁcation, and (4) classiﬁer combination.
+1. In Step (1), two small “seed” sets (one consisting of
+all the synsets containing 7 “paradigmatically posi-
+tive” terms, and the other consisting of all the synsets
+containing 7 “paradigmatically negative” terms (Tur-
+ney and Littman, 2003)) are automatically expanded
+by traversing a number of WORD NET binary relations
+than can be taken to either preserve or invert the Pos
+and Neg properties (i.e., connect synsets of a given
+polarity with other synsets either of the same polarity
+– e.g., the “also-see” relation – or of the opposite po-
+larity – e.g., the “direct antonymy” relation), and by
+adding the synsets thus reached to the same seed set
+(for polarity-preserving relations) or to the other seed
+set (for polarity-inverting ones). This expansion can
+be performed with a certain “radius”; i.e., using radius
+k means adding to the seed sets all the synsets that
+are within distance k from the members of the origi-
+nal seed sets in the graph collectively resulting from
+the binary relationships considered.
+2http://wordnet.princeton.edu/glosstag.
+shtml
+2. In Step (2), the two sets of synsets generated in the pre-
+vious step are used, along with another set of synsets
+assumed to have theObj property, as training sets for
+training a ternary classiﬁer (i.e. one that needs to clas-
+sify a synset as Pos , Neg , or Obj). The glosses of
+the synsets are used by the training module instead of
+the synsets themselves, which means that the resulting
+classiﬁer is indeed a gloss (rather than a synset) clas-
+siﬁer. S ENTI WORD NET 1.0 uses a “bag of words”
+model, according to which the gloss is represented
+by the (frequency-weighted) set of words occurring in
+it. In S ENTI WORD NET 3.0 we instead leverage on
+the manually disambiguated glosses available from the
+Princeton WordNet Gloss Corpus, according to which
+a gloss is actually a sequence of W ORD NET synsets.
+Our gloss classiﬁers are thus based on what might be
+called a “bag of synsets” model.
+3. In Step (3) all W ORD NET synsets (including those
+added to the seed sets in Step (2)) are classiﬁed as be-
+longing to either Pos ,Neg , or Obj via the classiﬁer
+generated in Step (2).
+4. Step (2) can be performed using different values of
+the radius parameter, and different supervised learn-
+ing technologies. For reasons explained in detail in
+(Esuli and Sebastiani, 2006), annotation turns out to be
+more accurate if, rather that a single ternary classiﬁer,
+a committee of ternary classiﬁers is generated, each of
+whose members results from a different combination
+of choices for these two parameters (radius and learn-
+ing technology). We have set up our classiﬁer com-
+mittee as consisting of 8 members, resulting from four
+different choices of radius (k∈{ 0, 2, 4, 6}) and two
+different choices of learning technology (Rocchio and
+SVMs). In Step (4) the ﬁnal Pos (resp., Neg , Obj)
+value of a given synset is generated as its averagePos
+(resp.,Neg ,Obj) value across the eight classiﬁers in
+the committee.
+3.2. The random-walk step
+The random-walk step consists of viewing W ORD NET 3.0
+as a graph, and running an iterative, “random-walk” pro-
+cess in which the Pos (s) andNeg (s) (and, consequently,
+Obj(s)) values, starting from those determined in the pre-
+vious step, possibly change at each iteration. The random-
+walk step terminates when the iterative process has con-
+verged.
+The graph used by the random-walk step is the one
+implicitly determined on W ORD NET by the deﬁniens-
+deﬁniendum binary relationship; in other words, we assume
+the existence of a directed link from synsets1 to synsets2 if
+and only ifs1 (the deﬁniens) occurs in the gloss of synsets2
+(the deﬁniendum). The basic intuition here is that, if most of
+the terms that are being used to deﬁne a given term are pos-
+itive (resp., negative), then there is a high probability that
+the term being deﬁned is positive (resp., negative) too. In
+other words, positivity and negativity are seen as “ﬂowing
+through the graph”, from the terms used in the deﬁnitions
+to the terms being deﬁned.
+2201
+However, it should be observed that, in “regular”
+WORD NET, the deﬁniendum is a synset while the deﬁniens
+is a non-disambiguated term, since glosses are sequences of
+non-disambiguated terms. In order to carry out the random-
+walk step, we need the glosses to be disambiguated against
+WORD NET itself, i.e., we need them to be sequences of
+WORD NET synsets. While for carrying out the random-
+walk step for S ENTI WORD NET 2.0 we had used the auto-
+matically disambiguated glosses provided by EXTENDED -
+WORD NET (Harabagiu et al., 1999), for SENTI WORD NET
+3.0 we use the manually disambiguated glosses available
+from the above-mentioned Princeton WordNet Gloss Cor-
+pus.
+The mathematics behind the random-walk step is fully
+described in (Esuli and Sebastiani, 2007a), to which the in-
+terested reader is then referred for details. In that paper,
+the random-walk model we use here is referred to as “the
+inverse ﬂow model”.
+Two different random-walk processes are executed for
+the positivity and negativity dimensions, respectively, of
+SENTI WORD NET, producing two different rankings of the
+WORD NET synsets. However, the actual numerical values
+returned by the random-walk process are unﬁt to be used
+as the ﬁnal Pos and Neg scores, since they are all too
+small (the synset top-ranked for positivity would obtain a
+Pos score of 8.3∗ 10−6); as a result, even the top-ranked
+positive synsets would turn out to be overwhelmingly neu-
+tral and only feebly positive. Since, as we have observed,
+both the positivity and negativity scores resulting from the
+semi-supervised learning step follow a power law distribu-
+tion (i.e., very few synsets have a very high Pos (resp.,
+Neg ) score, while very many synsets are mostly neutral),
+we have thus ﬁt these scores with a function of the form
+FP os(x) = a1xb1 (resp., FN eg(x) = a2xb2), thus deter-
+mining the a1 andb1 (resp.,a2 andb2) values that best ﬁt
+the actual distribution of values. The ﬁnal S ENTI WORD -
+NET 3.0 Pos (s) (resp., Neg ) values are then determined
+by applying the resulting functionFP os(x) = a1xb1 (resp.,
+FP os(x) = a2xb2) to the ranking by positivity (resp., by
+negativity) produced by the random-walk process.
+Obj(S) values are then assigned so as to make the three
+values sum up to one. In the case in which Pos (s) +
+Neg (s) > 1 we have normalized the two values to sum
+up to one and we have setObj(s) = 0 3.
+As an example, Table 1 reports the 10 top-ranked posi-
+tive synsets and the 10 top-ranked negative synsets in SEN-
+TIWORD NET 3.0.
+4. Evaluating S ENTI WORD NET 3.0
+For evaluating the accuracy of S ENTI WORD NET 3.0 we
+follow the methodology discussed in (Esuli, 2008). This
+consists in comparing a small, manually annotated subset of
+WORD NET against the automatic annotations of the same
+synsets as from SENTI WORD NET.
+4.1. Micro-WN(Op)-3.0
+In (Esuli, 2008), S ENTI WORD NET 1.0, 1.1 and 2.0 were
+evaluated on Micro-WN(Op) (Cerini et al., 2007), a care-
+fully balanced set of 1,105 W ORD NET synsets manually
+3This happened only for 16 synsets.
+annotated according to their degrees of positivity, negativ-
+ity, and neutrality.
+Micro-WN(Op) consists of 1,105 synsets manually an-
+notated by a group of ﬁve human annotators (hereafter
+called J1, . . . , J5); each synset s is assigned three scores
+Pos (s), Neg (s), and Obj(s), with the three scores sum-
+ming up to 1. Synsets 1-110 (here collectively called
+Micro-WN(Op)(1)) were tagged by all the annotators work-
+ing together, so as to develop a common understanding
+of the semantics of the three categories; then, J1, J2 and
+J3 independently tagged all of synsets 111–606 (Micro-
+WN(Op)(2)), while J4 and J5 independently tagged all
+of synsets 607–1105 (Micro-WN(Op)(3)). Our evaluation
+is performed on the union of synsets composing Micro-
+WN(Op)(2) and Micro-WN(Op)(3). It is noteworthy that
+Micro-WN(Op) as a whole, and each of its subsets, are rep-
+resentative of the distribution of parts of speech in WORD -
+NET: this means that, e.g., if x% of W ORD NET synsets
+are nouns, also x% of Micro-WN(Op) synsets are nouns.
+Moreover, this property also holds for each single part
+Micro-WN(Op)(x) of Micro-WN(Op).
+As for the evaluation of SENTI WORD NET 3.0, it should
+be noted that Micro-WN(Op) is the annotation of a sub-
+set of W ORD NET 2.0, and cannot be directly used for
+evaluating S ENTI WORD NET 3.0, which consists of an
+annotation of W ORD NET 3.0. Deciding which W ORD -
+NET 3.0 synset corresponds to a given synset in Micro-
+WN(Op) cannot be determined with certainty, and may
+even be considered an ill-posed question. In fact, several
+of the synsets in Micro-WN(Op) do not exist any longer
+in WORD NET 3.0, at least in the same form. For example,
+the synset [good(A,22)] does no longer exist, while the
+synset{gloomy(A,2), drab(A,3), dreary(A,1),
+dingy(A,3), sorry(A,6), dismal(A,1)} now
+contains not only all of these words (although with differ-
+ent sense numbers) but also blue(A,3), dark(A,9),
+disconsolate(A,2), and grim(A,6).
+As a result, we decided to develop an automatic map-
+ping method that, given a synsets in WORD NET 2.0, iden-
+tiﬁes its analogue in W ORD NET 3.0. We then took all of
+the W ORD NET 2.0 synsets in Micro-WN(Op), identiﬁed
+their W ORD NET 3.0 analogues, assigned them the same
+Pos (s), Neg (s), and Obj(s) as in the original Micro-
+WN(Op) synset, and used the resulting 1,105 annotated
+WORD NET 3.0 synsets as the gold standard against which
+to evaluate SENTI WORD NET 3.0.
+Our synset mapping method is based on the combina-
+tion of three mapping strategies, which we apply in this
+order:
+1. WORD NET sense mappings : We ﬁrst use the sense
+mappings between W ORD NET 2.0 and 3.0 avail-
+able at http://wordnetcode.princeton.
+edu/3.0/WNsnsmap-3.0.tar.gz. These map-
+pings were derived automatically using a number of
+heuristics, and are unfortunately limited to nouns and
+verbs only. Each mapping has a conﬁdence value asso-
+ciated to it, ranging from 0 (lowest conﬁdence) to 100
+(highest conﬁdence). The majority of mappings have
+a 100 conﬁdence score associated to them. As recom-
+2202
+Table 1: The 10 top-ranked positive synsets and the 10 top-ranked negative synsets in SENTI WORD NET 3.0.
+Rank Positive Negative
+1 good#n#2 goodness#n#2 abject#a#2
+2 better off#a#1
+deplorable#a#1 distressing#a#2
+lamentable#a#1 pitiful#a#2 sad#a#3
+sorry#a#2
+3 divine#a#6 elysian#a#2 inspired#a#1 bad#a#10 unﬁt#a#3 unsound#a#5
+4 good enough#a#1 scrimy#a#1
+5 solid#a#1 cheapjack#a#1 shoddy#a#1 tawdry#a#2
+6 superb#a#2 unfortunate#a#3
+7 good#a#3 inauspicious#a#1 unfortunate#a#2
+8 goody-goody#a#1 unfortunate#a#1
+9 amiable#a#1 good-humored#a#1 good-
+humoured#a#1
+dispossessed#a#1 homeless#a#2 roof-
+less#a#2
+10 gainly#a#1
+hapless#a#1 miserable#a#2 misfortu-
+nate#a#1 pathetic#a#1 piteous#a#1
+pitiable#a#2 pitiful#a#3 poor#a#1
+wretched#a#5
+mended in the documentation associated to the map-
+pings, we have used only the highest-valued mappings
+(those with a 100 score), ignoring the others. Heuris-
+tics used for the determination of mappings include the
+comparison of sense keys, similarity of synset terms,
+and relative tree location (comparison of hypernyms).
+By using these mappings we have mapped 269 Micro-
+WN(Op) synsets to WORD NET 3.0.
+2. Synset term matching : If a Micro-WN(Op) synset
+si (that has not already been mapped in the previous
+step) contains exactly the same terms of a WORD NET
+3.0 synsetsj, and such set of terms appears only in one
+synset in both WORD NET 2.0 and 3.0, we considersi
+andsj to represent the same concept.
+3. Gloss similarity: For each Micro-WN(Op) synset si
+that has not been mapped by the previous two meth-
+ods, we compute the similarity between its gloss and
+the glosses of all W ORD NET 3.0 synsets, where a
+gloss gi is represented by the set of all character tri-
+grams contained in it. Similarity is computed via the
+Dice coefﬁcient4
+Dice(g1,g 2) = 2|g1∩g2|
+|g1| +|g2| (1)
+In Equation 1 a higher Dice(g1,g 2) value means a
+stronger similarity. Given a Micro-WN(Op) synsetsi,
+its most similar W ORD NET 3.0 gloss is determined,
+and the corresponding synset is chosen as the one
+matchingsi.
+The Princeton research group had originally not used gloss
+similarity to produce the sense mappings used in Step 1 be-
+cause, as reported in the documentation distributed with the
+mappings, “Glosses (...) are often signiﬁcantly modiﬁed”.
+We have found, by manually inspecting a sample of the re-
+sults, that gloss similarity mapping was rather effective in
+our case.
+4See also http://en.wikipedia.org/wiki/Dice_
+coefficient
+The ﬁnal result of this mapping process, that we call
+Micro-WN(Op)-3.0, is publicly available at http://
+sentiwordnet.isti.cnr.it/. It should be noted
+that the results of the automatic mapping process have not
+been completely checked for correctness, since checking
+if there is a better map for Micro-WN(Op) synset s than
+the current map requires in theory to search among all the
+WORD NET 3.0 synsets with the same POS. Therefore, the
+results of evaluations obtained on Micro-WN(Op)-3.0 are
+not directly comparable with those obtained on the original
+Micro-WN(Op).
+4.2. Evaluation measure
+In order to evaluate the quality of SENTI WORD NET we test
+how well itranks by positivity (resp., negativity) the synsets
+in Micro-WN(Op)-3.0. As our gold standard we thus use a
+ranking by positivity (resp., negativity) of Micro-WN(Op)-
+3.0, obtained by sorting the Micro-WN(Op)-3.0 synsets ac-
+cording to theirPos (s) (resp.,Neg (s)) values). Similarly,
+we generate a ranking by positivity (resp., negativity) of
+the same synsets from the Pos (s) and Neg (s) values as-
+signed by SENTI WORD NET 3.0, and compare them against
+the gold standard above.
+We compare rankings by using the p-normalized
+Kendallτ distance (notedτp – see e.g., (Fagin et al., 2004))
+between the gold standard rankings and the predicted rank-
+ings. Theτp distance, a standard function for the evaluation
+of rankings that possibly admit ties, is deﬁned as:
+τp = nd +p·nu
+Z (2)
+where nd is the number of discordant pairs, i.e., pairs of
+objects ordered one way in the gold standard and the other
+way in the tested ranking; nu is the number of pairs which
+are ordered (i.e., not tied) in the gold standard and are tied
+in the tested ranking; p is a penalization to be attributed to
+each such pair, set to p = 1
+2 (i.e., equal to the probability
+that a ranking algorithm correctly orders the pair by ran-
+dom guessing); and Z is a normalization factor (equal to
+the number of pairs that are ordered in the gold standard)
+2203
+Table 2:τp values for the positivity and negativity rankings
+derived from S ENTI WORD NET 1.0 and 3.0, as measured
+on Micro-WN(Op) and Micro-WN(Op)-3.0.
+Rankings
+Positivity
+Negativity
+SENTI WORD NET 1.0
+.349
+.296
+SENTI WORD NET 3.0
+.281 (-19.48%)
+.231 (-21.96%)
+whose aim is to make the range of τp coincide with the
+[0, 1] interval. Note that pairs tied in the gold standard are
+not considered in the evaluation. The lower theτp value the
+better; for a prediction which perfectly coincides with the
+gold standard,τp equals 0; for a prediction which is exactly
+the inverse of the gold standard,τp is equal to 1.
+4.3. Results
+Table 2 reports theτp values for the positivity and negativ-
+ity rankings derived from SENTI WORD NET 1.0 and 3.0, as
+measured on Micro-WN(Op) and Micro-WN(Op)-3.0, re-
+spectively. The values for S ENTI WORD NET 1.0 are ex-
+tracted from (Esuli and Sebastiani, 2007b). As already
+pointed out in Section 4.1., we warn the reader that the com-
+parison between the SENTI WORD NET 1.0 and 3.0 results is
+only partially reliable, since Micro-WN(Op)-3.0 (on which
+the S ENTI WORD NET 3.0 results are based) may contain
+annotation errors introduced by the automatic mapping pro-
+cess.
+Taking into account the above warning, we can ob-
+serve that S ENTI WORD NET 3.0 is substantially more ac-
+curate than S ENTI WORD NET 1.0, with a 19.48% relative
+improvement for the ranking by positivity and a 21.96%
+improvement for the ranking by negativity.
+We have also measured (see Table 3) the difference
+in accuracy between the rankings produced by S ENTI -
+WORD NET 3.0-semi and S ENTI WORD NET 3.0, where by
+“S ENTI WORD NET 3.0-semi” we refer to the outcome of
+the semi-supervised learning step (described in Section
+3.1.) that led to the generation of S ENTI WORD NET 3.0.
+The reason we have measured this difference is to check
+whether the random-walk step of Section 3.2. is indeed ben-
+eﬁcial. The relative improvement of SENTI WORD NET 3.0
+with respect to S ENTI WORD NET 3.0-semi is 17.11% for
+the ranking by positivity, and 19.23% for the ranking by
+negativity; this unequivocally shows that the random-walk
+process is indeed beneﬁcial.
+It would certainly have been interesting to also mea-
+sure the impact that the manually disambiguated glosses
+available from the Princeton WordNet Gloss Corpus have
+had in generating S ENTI WORD NET, by comparing the
+performance obtained by using them (either in the semi-
+supervised learning step, or in the random-walk step, or
+in both) with the performance obtained by using the au-
+tomatically disambiguated ones from EXTENDED WORD -
+NET. Unfortunately, this is not possible, since the former
+glosses are available for W ORD NET-3.0 only, while EX-
+TENDED WORD NET is available for WORD NET-2.0 only.
+Table 3:τp values for the positivity and negativity rankings
+derived from (a) the results of the semi-supervised learning
+step of S ENTI WORD NET 3.0, and (b) S ENTI WORD NET
+3.0, as measured on Micro-WN(Op)-3.0.
+Rankings
+Positivity
+Negativity
+SENTI WORD NET 3.0-semi
+.339
+.286
+SENTI WORD NET 3.0
+.281 (-17.11%)
+.231 (-19.23%)
+5. References
+S. Cerini, V . Compagnoni, A. Demontis, M. Formentelli,
+and G. Gandini. 2007. Micro-WNOp: A gold stan-
+dard for the evaluation of automatically compiled lexi-
+cal resources for opinion mining. In Andrea Sans `o, edi-
+tor, Language resources and linguistic theory: Typology,
+second language acquisition, English linguistics , pages
+200–210. Franco Angeli Editore, Milano, IT.
+Andrea Esuli and Fabrizio Sebastiani. 2006. S ENTI -
+WORD NET: A publicly available lexical resource for
+opinion mining. In Proceedings of the 5th Conference on
+Language Resources and Evaluation (LREC’06) , pages
+417–422, Genova, IT.
+Andrea Esuli and Fabrizio Sebastiani. 2007a. Random-
+walk models of term semantics: An application to
+opinion-related properties. In Proceedings of the 3rd
+Language Technology Conference (LTC’07), pages 221–
+225, Pozna´n, PL.
+Andrea Esuli and Fabrizio Sebastiani. 2007b. S ENTI -
+WORD NET: A high-coverage lexical resource for opin-
+ion mining. Technical Report 2007-TR-02, Istituto
+di Scienza e Tecnologie dell’Informazione, Consiglio
+Nazionale delle Ricerche, Pisa, IT.
+Andrea Esuli. 2008. Automatic Generation of Lexical Re-
+sources for Opinion Mining: Models, Algorithms, and
+Applications. Ph.D. thesis, Scuola di Dottorato in Ingeg-
+neria ”Leonardo da Vinci”, University of Pisa, Pisa, IT.
+Ronald Fagin, Ravi Kumar, Mohammad Mahdiany,
+D. Sivakumar, and Erik Veez. 2004. Comparing and ag-
+gregating rankings with ties. In Proceedings of ACM In-
+ternational Conference on Principles of Database Sys-
+tems (PODS’04), pages 47–58, Paris, FR.
+Sanda M. Harabagiu, George A. Miller, and Dan I.
+Moldovan. 1999. WordNet 2: A morphologically
+and semantically enhanced resource. In Proceedings of
+the ACL Workshop on Standardizing Lexical Resources
+(SIGLEX’99), pages 1–8, College Park, US.
+Bo Pang and Lillian Lee. 2008. Opinion mining and sen-
+timent analysis. Foundations and Trends in Information
+Retrieval, 2(1/2):1–135.
+Peter D. Turney and Michael L. Littman. 2003. Measur-
+ing praise and criticism: Inference of semantic orienta-
+tion from association. ACM Transactions on Information
+Systems, 21(4):315–346.
+2204

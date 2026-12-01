@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.DS_Store
+.qa/
+Team2_AllBeauty_Phase1.zip

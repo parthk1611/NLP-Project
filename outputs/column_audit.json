@@ -1,0 +1,383 @@
+[
+  {
+    "column": "asin",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 85,
+    "types": {
+      "str": 5269
+    },
+    "top_values": [
+      {
+        "value": "B0012Y0ZG2",
+        "count": 1794
+      },
+      {
+        "value": "B000URXP6E",
+        "count": 858
+      },
+      {
+        "value": "B00006L9LC",
+        "count": 489
+      },
+      {
+        "value": "B001OHV1H4",
+        "count": 489
+      },
+      {
+        "value": "B0009RF9DW",
+        "count": 392
+      }
+    ]
+  },
+  {
+    "column": "image",
+    "missing": 5171,
+    "missing_percent": 98.14,
+    "unique_nonmissing": 25,
+    "types": {
+      "list": 98
+    },
+    "top_values": [
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/71BMgGEkDjL._SY88.jpg"
+        ],
+        "count": 5
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/71HmQNqvSrL._SY88.jpg"
+        ],
+        "count": 5
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/511+oyS50IL._SY88.jpg"
+        ],
+        "count": 5
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/71qwEe9fFRL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/613pdv8QlbL._SY88.jpg"
+        ],
+        "count": 5
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/61D2LU1KnXL._SY88.jpg"
+        ],
+        "count": 5
+      }
+    ]
+  },
+  {
+    "column": "overall",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 5,
+    "types": {
+      "float": 5269
+    },
+    "top_values": [
+      {
+        "value": 5.0,
+        "count": 4649
+      },
+      {
+        "value": 4.0,
+        "count": 332
+      },
+      {
+        "value": 1.0,
+        "count": 115
+      },
+      {
+        "value": 3.0,
+        "count": 109
+      },
+      {
+        "value": 2.0,
+        "count": 64
+      }
+    ]
+  },
+  {
+    "column": "reviewText",
+    "missing": 5,
+    "missing_percent": 0.095,
+    "unique_nonmissing": 1363,
+    "types": {
+      "str": 5264
+    },
+    "top_values": [
+      {
+        "value": "Great product",
+        "count": 15
+      },
+      {
+        "value": "good",
+        "count": 13
+      },
+      {
+        "value": "Love this!",
+        "count": 12
+      },
+      {
+        "value": "Excellent product",
+        "count": 11
+      },
+      {
+        "value": "luv it",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "column": "reviewTime",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 883,
+    "types": {
+      "str": 5269
+    },
+    "top_values": [
+      {
+        "value": "07 14, 2016",
+        "count": 33
+      },
+      {
+        "value": "09 2, 2017",
+        "count": 28
+      },
+      {
+        "value": "04 7, 2018",
+        "count": 20
+      },
+      {
+        "value": "08 7, 2015",
+        "count": 20
+      },
+      {
+        "value": "12 12, 2013",
+        "count": 20
+      }
+    ]
+  },
+  {
+    "column": "reviewerID",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 991,
+    "types": {
+      "str": 5269
+    },
+    "top_values": [
+      {
+        "value": "A1UQBFCERIP7VJ",
+        "count": 12
+      },
+      {
+        "value": "AKJHHD5VEH7VG",
+        "count": 12
+      },
+      {
+        "value": "A3NFZN1GS1RKR9",
+        "count": 11
+      },
+      {
+        "value": "AUX122XW8ONG6",
+        "count": 11
+      },
+      {
+        "value": "A1L0QECT7J93ZP",
+        "count": 10
+      }
+    ]
+  },
+  {
+    "column": "reviewerName",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 905,
+    "types": {
+      "str": 5269
+    },
+    "top_values": [
+      {
+        "value": "Amazon Customer",
+        "count": 362
+      },
+      {
+        "value": "Kindle Customer",
+        "count": 37
+      },
+      {
+        "value": "Amzon Customer",
+        "count": 21
+      },
+      {
+        "value": "Beth",
+        "count": 12
+      },
+      {
+        "value": "Pam",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "column": "style",
+    "missing": 645,
+    "missing_percent": 12.241,
+    "unique_nonmissing": 408,
+    "types": {
+      "dict": 4624
+    },
+    "top_values": [
+      {
+        "value": {
+          "Size:": " Small"
+        },
+        "count": 202
+      },
+      {
+        "value": {
+          "Size:": " 1"
+        },
+        "count": 115
+      },
+      {
+        "value": {
+          "Size:": " 281"
+        },
+        "count": 65
+      },
+      {
+        "value": {
+          "Size:": " Shampoo"
+        },
+        "count": 51
+      },
+      {
+        "value": {
+          "Size:": " 6"
+        },
+        "count": 50
+      }
+    ]
+  },
+  {
+    "column": "summary",
+    "missing": 5,
+    "missing_percent": 0.095,
+    "unique_nonmissing": 1011,
+    "types": {
+      "str": 5264
+    },
+    "top_values": [
+      {
+        "value": "Five Stars",
+        "count": 1455
+      },
+      {
+        "value": "Four Stars",
+        "count": 64
+      },
+      {
+        "value": "Love it",
+        "count": 34
+      },
+      {
+        "value": "Great",
+        "count": 32
+      },
+      {
+        "value": "Love it!",
+        "count": 31
+      }
+    ]
+  },
+  {
+    "column": "unixReviewTime",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 883,
+    "types": {
+      "int": 5269
+    },
+    "top_values": [
+      {
+        "value": 1468454400,
+        "count": 33
+      },
+      {
+        "value": 1504310400,
+        "count": 28
+      },
+      {
+        "value": 1523059200,
+        "count": 20
+      },
+      {
+        "value": 1438905600,
+        "count": 20
+      },
+      {
+        "value": 1386806400,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "column": "verified",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 2,
+    "types": {
+      "bool": 5269
+    },
+    "top_values": [
+      {
+        "value": true,
+        "count": 4280
+      },
+      {
+        "value": false,
+        "count": 989
+      }
+    ]
+  },
+  {
+    "column": "vote",
+    "missing": 4717,
+    "missing_percent": 89.524,
+    "unique_nonmissing": 24,
+    "types": {
+      "str": 552
+    },
+    "top_values": [
+      {
+        "value": "2",
+        "count": 238
+      },
+      {
+        "value": "3",
+        "count": 95
+      },
+      {
+        "value": "4",
+        "count": 46
+      },
+      {
+        "value": "5",
+        "count": 28
+      },
+      {
+        "value": "15",
+        "count": 20
+      }
+    ]
+  }
+]

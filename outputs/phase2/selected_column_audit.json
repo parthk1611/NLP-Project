@@ -1,0 +1,390 @@
+[
+  {
+    "column": "asin",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 4107,
+    "types": {
+      "str": 10000
+    },
+    "top_values": [
+      {
+        "value": "B000GLRREU",
+        "count": 236
+      },
+      {
+        "value": "B0012Y0ZG2",
+        "count": 217
+      },
+      {
+        "value": "B000URXP6E",
+        "count": 203
+      },
+      {
+        "value": "B00006L9LC",
+        "count": 145
+      },
+      {
+        "value": "1620213982",
+        "count": 135
+      }
+    ]
+  },
+  {
+    "column": "image",
+    "missing": 9716,
+    "missing_percent": 97.16,
+    "unique_nonmissing": 281,
+    "types": {
+      "list": 284
+    },
+    "top_values": [
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/71BMgGEkDjL._SY88.jpg"
+        ],
+        "count": 2
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/51KOjA0WMTL._SY88.jpg"
+        ],
+        "count": 2
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/71HmQNqvSrL._SY88.jpg"
+        ],
+        "count": 2
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/71LNGOKW3fL._SY88.jpg"
+        ],
+        "count": 1
+      },
+      {
+        "value": [
+          "https://images-na.ssl-images-amazon.com/images/I/710awLjY0IL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/71X+hmURfRL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/71emtlfKs8L._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/61JO5c5m6zL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/71K0qQ-tTVL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/71F38pV6bZL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/61j6VpnXHKL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/71aani04VzL._SY88.jpg",
+          "https://images-na.ssl-images-amazon.com/images/I/715hjlHYN9L._SY88.jpg"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  {
+    "column": "overall",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 5,
+    "types": {
+      "float": 10000
+    },
+    "top_values": [
+      {
+        "value": 5.0,
+        "count": 6167
+      },
+      {
+        "value": 4.0,
+        "count": 1422
+      },
+      {
+        "value": 1.0,
+        "count": 1064
+      },
+      {
+        "value": 3.0,
+        "count": 798
+      },
+      {
+        "value": 2.0,
+        "count": 549
+      }
+    ]
+  },
+  {
+    "column": "reviewText",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 9697,
+    "types": {
+      "str": 10000
+    },
+    "top_values": [
+      {
+        "value": "Excellent product.",
+        "count": 6
+      },
+      {
+        "value": "Fantastic Product.  Been using it for years! You'll want to use it will the conditioner as well.",
+        "count": 4
+      },
+      {
+        "value": "Works great!",
+        "count": 4
+      },
+      {
+        "value": "Love this!",
+        "count": 4
+      },
+      {
+        "value": "love them",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "column": "reviewTime",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 2685,
+    "types": {
+      "str": 10000
+    },
+    "top_values": [
+      {
+        "value": "07 14, 2016",
+        "count": 22
+      },
+      {
+        "value": "01 4, 2017",
+        "count": 17
+      },
+      {
+        "value": "04 19, 2016",
+        "count": 16
+      },
+      {
+        "value": "03 1, 2016",
+        "count": 16
+      },
+      {
+        "value": "07 18, 2016",
+        "count": 16
+      }
+    ]
+  },
+  {
+    "column": "reviewerID",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 9627,
+    "types": {
+      "str": 10000
+    },
+    "top_values": [
+      {
+        "value": "A3NM1MT3Q2FHXV",
+        "count": 4
+      },
+      {
+        "value": "A22CW0ZHY3NJH8",
+        "count": 4
+      },
+      {
+        "value": "A325V83PQAIH80",
+        "count": 4
+      },
+      {
+        "value": "A2RRQ78UZSEDF1",
+        "count": 4
+      },
+      {
+        "value": "A1ZH9XEBQIPLWT",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "column": "reviewerName",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 8090,
+    "types": {
+      "str": 10000
+    },
+    "top_values": [
+      {
+        "value": "Amazon Customer",
+        "count": 837
+      },
+      {
+        "value": "Kindle Customer",
+        "count": 49
+      },
+      {
+        "value": "Jennifer",
+        "count": 12
+      },
+      {
+        "value": "Ashley",
+        "count": 11
+      },
+      {
+        "value": "Emily",
+        "count": 11
+      }
+    ]
+  },
+  {
+    "column": "style",
+    "missing": 6198,
+    "missing_percent": 61.98,
+    "unique_nonmissing": 1096,
+    "types": {
+      "dict": 3802
+    },
+    "top_values": [
+      {
+        "value": {
+          "Size:": " Ultra"
+        },
+        "count": 236
+      },
+      {
+        "value": {
+          "Size:": " 6.25 Inches"
+        },
+        "count": 115
+      },
+      {
+        "value": {
+          "Size:": " 1-Count"
+        },
+        "count": 92
+      },
+      {
+        "value": {
+          "Size:": " Pack of 1"
+        },
+        "count": 78
+      },
+      {
+        "value": {
+          "Size:": " 14 Ounce"
+        },
+        "count": 64
+      }
+    ]
+  },
+  {
+    "column": "summary",
+    "missing": 11,
+    "missing_percent": 0.11,
+    "unique_nonmissing": 6648,
+    "types": {
+      "str": 9989
+    },
+    "top_values": [
+      {
+        "value": "Five Stars",
+        "count": 1547
+      },
+      {
+        "value": "Four Stars",
+        "count": 285
+      },
+      {
+        "value": "One Star",
+        "count": 270
+      },
+      {
+        "value": "Three Stars",
+        "count": 164
+      },
+      {
+        "value": "Two Stars",
+        "count": 122
+      }
+    ]
+  },
+  {
+    "column": "unixReviewTime",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 2685,
+    "types": {
+      "int": 10000
+    },
+    "top_values": [
+      {
+        "value": 1468454400,
+        "count": 22
+      },
+      {
+        "value": 1483488000,
+        "count": 17
+      },
+      {
+        "value": 1461024000,
+        "count": 16
+      },
+      {
+        "value": 1456790400,
+        "count": 16
+      },
+      {
+        "value": 1468800000,
+        "count": 16
+      }
+    ]
+  },
+  {
+    "column": "verified",
+    "missing": 0,
+    "missing_percent": 0.0,
+    "unique_nonmissing": 2,
+    "types": {
+      "bool": 10000
+    },
+    "top_values": [
+      {
+        "value": true,
+        "count": 8527
+      },
+      {
+        "value": false,
+        "count": 1473
+      }
+    ]
+  },
+  {
+    "column": "vote",
+    "missing": 8551,
+    "missing_percent": 85.51,
+    "unique_nonmissing": 58,
+    "types": {
+      "str": 1449
+    },
+    "top_values": [
+      {
+        "value": "2",
+        "count": 555
+      },
+      {
+        "value": "3",
+        "count": 258
+      },
+      {
+        "value": "4",
+        "count": 140
+      },
+      {
+        "value": "5",
+        "count": 108
+      },
+      {
+        "value": "6",
+        "count": 63
+      }
+    ]
+  }
+]

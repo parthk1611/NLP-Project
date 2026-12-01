@@ -1,0 +1,108 @@
+{
+  "representation": "tfidf",
+  "seed": 262,
+  "training_rows": 7000,
+  "training_csv_sha256": "3fcf7e7314ca257eedcf066cc881d9ba577da8a8522f15622ed158c918a7ab4a",
+  "locked_test_csv_sha256": "4e0415f2afe59402f59ec880120ef441f4be0ddbc4da7309405636a9c05fc4cd",
+  "validation": "3-fold cross-validation within the 70% training portion; folds stratified by original star rating",
+  "selection_metric": "mean fold macro F1; pooled out-of-fold metrics are descriptive after tuning, not an unbiased final test estimate",
+  "sample_weights": "balanced, calculated separately from the fitting labels within each fold; no oversampling or undersampling",
+  "vectorizer": {
+    "analyzer": "word",
+    "binary": false,
+    "decode_error": "strict",
+    "dtype": "<class 'numpy.float64'>",
+    "encoding": "utf-8",
+    "input": "content",
+    "lowercase": true,
+    "max_df": 1.0,
+    "max_features": 5000,
+    "min_df": 2,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "norm": "l2",
+    "preprocessor": null,
+    "smooth_idf": true,
+    "stop_words": null,
+    "strip_accents": null,
+    "sublinear_tf": true,
+    "token_pattern": "(?u)\\b\\w[\\w']*\\b",
+    "tokenizer": null,
+    "use_idf": true,
+    "vocabulary": null
+  },
+  "fold_audit": [
+    {
+      "fold": 1,
+      "fit_rows": 4666,
+      "validation_rows": 2334,
+      "text_overlap": 0
+    },
+    {
+      "fold": 2,
+      "fit_rows": 4667,
+      "validation_rows": 2333,
+      "text_overlap": 0
+    },
+    {
+      "fold": 3,
+      "fit_rows": 4667,
+      "validation_rows": 2333,
+      "text_overlap": 0
+    }
+  ],
+  "chosen_settings": {
+    "Logistic Regression": {
+      "parameter": "C",
+      "value": 0.5,
+      "convergence_warnings": [],
+      "mean_fold_macro_f1": 0.6200297885828281,
+      "std_fold_macro_f1": 0.004187137569229257
+    },
+    "SVM": {
+      "parameter": "C",
+      "value": 0.5,
+      "convergence_warnings": [],
+      "mean_fold_macro_f1": 0.6055998462687725,
+      "std_fold_macro_f1": 0.0037828222421227285
+    },
+    "Naive Bayes": {
+      "parameter": "alpha",
+      "value": 0.1,
+      "convergence_warnings": [],
+      "mean_fold_macro_f1": 0.6020842055621652,
+      "std_fold_macro_f1": 0.00040549840211326615
+    },
+    "Gradient Boosting": {
+      "parameter": "n_estimators",
+      "value": 100,
+      "convergence_warnings": [],
+      "mean_fold_macro_f1": 0.5542985678698035,
+      "std_fold_macro_f1": 0.007353064891287163
+    },
+    "MLP": {
+      "parameter": "alpha",
+      "value": 0.0001,
+      "convergence_warnings": [],
+      "mean_fold_macro_f1": 0.5883704166150334,
+      "std_fold_macro_f1": 0.012374836707868294
+    }
+  },
+  "selected_models": [
+    "Logistic Regression",
+    "SVM"
+  ],
+  "refit_convergence_warnings": {
+    "Logistic Regression": [],
+    "SVM": []
+  },
+  "test_evaluated": false,
+  "packages": {
+    "scikit-learn": "1.8.0",
+    "pandas": "3.0.1",
+    "numpy": "2.4.3",
+    "joblib": "1.5.3"
+  }
+}
